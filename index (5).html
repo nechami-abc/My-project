@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Systems Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23020617'/%3E%3Ctext x='4' y='22' font-family='monospace' font-size='16' font-weight='bold' fill='%2306b6d4'%3E%3E_%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;600;800&family=Heebo:wght@900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-bg: #020617;
+            --accent-cyan: #06b6d4;
+            --accent-blue: #3b82f6;
+            --glass-bg: rgba(255,255,255,.02);
+            --glass-border: rgba(255,255,255,.08);
+            --card-bg: #060d1c;
+            --muted: #475569;
+            --text: #e2e8f0;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            background: var(--main-bg);
+            color: white;
+            font-family: 'Assistant', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+            min-height: 100vh;
+        }
+        /* Grid bg */
+        body::before {
+            content: ''; position: fixed; inset: 0;
+            background-image:
+                linear-gradient(rgba(6,182,212,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(6,182,212,.025) 1px, transparent 1px);
+            background-size: 52px 52px;
+            pointer-events: none; z-index: 0;
+        }
+        /* Spotlight */
+        .mouse-glow {
+            position: fixed; inset: 0;
+            background: radial-gradient(circle 380px at var(--x,50%) var(--y,50%), rgba(6,182,212,.13), transparent 80%);
+            z-index: 0; pointer-events: none;
+        }
+        /* Cursor */
+        .cursor-custom {
+            position: fixed; width: 12px; height: 12px;
+            background: var(--accent-cyan); border-radius: 50%;
+            pointer-events: none; z-index: 10000;
+            box-shadow: 0 0 20px var(--accent-cyan);
+            transform: translate(-50%,-50%);
+        }
+        .cursor-aura {
+            position: fixed; width: 45px; height: 45px;
+            border: 1.5px solid var(--accent-blue); border-radius: 50%;
+            pointer-events: none; z-index: 9999;
+            transform: translate(-50%,-50%);
+            transition: width .3s, height .3s, border-color .3s;
+            box-shadow: 0 0 15px rgba(59,130,246,.4);
+        }
+
+        /* ── HERO ── */
+        .hero { text-align: center; padding: 120px 20px 60px; position: relative; z-index: 1; }
+        .category-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: .75rem; letter-spacing: 4px;
+            color: var(--accent-cyan); text-transform: uppercase;
+            margin-bottom: 20px; display: block;
+        }
+        h1 {
+            font-family: 'Heebo', sans-serif;
+            font-size: clamp(4rem, 13vw, 7rem);
+            line-height: .88; margin: 0;
+            font-weight: 900; letter-spacing: -3px;
+            background: linear-gradient(175deg, #fff 0%, #1e3a5f 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-container { display: flex; justify-content: center; gap: 12px; margin-top: 48px; flex-wrap: wrap; }
+        .nav-item {
+            background: var(--glass-bg); backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 10px 28px; border-radius: 100px;
+            color: #94a3b8; font-weight: 600; font-size: .88rem;
+            transition: .35s cubic-bezier(.4,0,.2,1); cursor: none;
+        }
+        .nav-item:hover {
+            border-color: var(--accent-cyan); color: white;
+            background: rgba(6,182,212,.06);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(0,0,0,.5);
+        }
+
+        /* ══ PROJECTS SECTION ══ */
+        .projects-section {
+            max-width: 1100px; margin: 20px auto 100px;
+            padding: 0 28px; position: relative; z-index: 1;
+        }
+        .projects-header {
+            display: flex; align-items: baseline; justify-content: space-between;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 16px; margin-bottom: 36px;
+        }
+        .projects-header-left { display: flex; align-items: baseline; gap: 16px; }
+        .projects-eyebrow {
+            font-family: 'Space Mono', monospace;
+            font-size: .66rem; color: var(--accent-cyan);
+            letter-spacing: 3px; text-transform: uppercase;
+        }
+        .projects-title {
+            font-family: 'Heebo', sans-serif;
+            font-size: 1.8rem; font-weight: 900;
+            letter-spacing: -1px; color: var(--text); margin: 0;
+        }
+        .projects-count {
+            font-family: 'Space Mono', monospace;
+            font-size: .68rem; color: var(--muted);
+        }
+
+        /* ── GRID ── */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px,1fr)); gap: 18px; }
+
+        /* ── CARD ── */
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px; overflow: hidden;
+            display: flex; flex-direction: column;
+            transition: border-color .25s, transform .25s, box-shadow .25s;
+            cursor: none;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(6,182,212,.4);
+            box-shadow: 0 20px 60px rgba(0,0,0,.65), 0 0 0 1px rgba(6,182,212,.1);
+        }
+
+        /* top bar */
+        .card-topbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(255,255,255,.018);
+        }
+        .card-num {
+            font-family: 'Space Mono', monospace;
+            font-size: .65rem; color: var(--muted); letter-spacing: 1px;
+        }
+        .card-status {
+            display: flex; align-items: center; gap: 6px;
+            font-family: 'Space Mono', monospace;
+            font-size: .6rem; color: #3dd68c; letter-spacing: 1px;
+        }
+        .status-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: #3dd68c; box-shadow: 0 0 7px #3dd68c;
+            animation: pulse 2s infinite;
+        }
+        .card-status.wip  { color: #f59e0b; }
+        .card-status.wip .status-dot { background: #f59e0b; box-shadow: 0 0 7px #f59e0b; }
+        .card-status.soon { color: #6b7280; }
+        .card-status.soon .status-dot { background: #6b7280; box-shadow: none; animation: none; }
+
+        /* body */
+        .card-body { padding: 24px 22px 18px; flex: 1; }
+        .card-category {
+            font-family: 'Space Mono', monospace;
+            font-size: .6rem; color: var(--accent-cyan);
+            letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;
+        }
+        .card-title {
+            font-family: 'Heebo', sans-serif;
+            font-size: 1.2rem; font-weight: 900;
+            color: var(--text); margin-bottom: 12px; line-height: 1.2;
+        }
+        .card-desc {
+            color: var(--muted); font-size: .87rem;
+            line-height: 1.75; margin-bottom: 18px;
+        }
+        .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag {
+            font-family: 'Space Mono', monospace; font-size: .58rem;
+            padding: 3px 10px; border-radius: 4px;
+            background: rgba(6,182,212,.07); color: var(--accent-cyan);
+            border: 1px solid rgba(6,182,212,.18);
+        }
+        .tag.blue  { background: rgba(59,130,246,.07); color: #60a5fa; border-color: rgba(59,130,246,.2); }
+        .tag.red   { background: rgba(224,99,74,.07);  color: #e0634a; border-color: rgba(224,99,74,.2); }
+        .tag.green { background: rgba(61,214,140,.07); color: #3dd68c; border-color: rgba(61,214,140,.2); }
+
+        /* footer */
+        .card-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 22px;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(255,255,255,.012);
+        }
+        .card-links { display: flex; gap: 8px; }
+        .card-link {
+            font-family: 'Space Mono', monospace; font-size: .63rem;
+            color: var(--muted); text-decoration: none;
+            padding: 5px 12px; border: 1px solid var(--glass-border); border-radius: 5px;
+            transition: color .2s, border-color .2s;
+        }
+        .card-link:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); }
+        .card-arrow { font-size: .8rem; color: var(--muted); transition: color .2s, transform .2s; }
+        .project-card:hover .card-arrow { color: var(--accent-cyan); transform: translateX(-4px); }
+
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+        @media (max-width:600px) {
+            .projects-header { flex-direction: column; gap: 8px; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="mouse-glow" id="mouse-glow"></div>
+<div class="cursor-custom" id="cursor-dot"></div>
+<div class="cursor-aura" id="cursor-aura"></div>
+
+<!-- HERO -->
+<header class="hero">
+    <span class="category-tag">Infrastructure · DevOps · AI Agents</span>
+    <h1>MY<br>PROJECTS</h1>
+    <nav class="nav-container">
+        <div class="nav-item">Networking</div>
+        <div class="nav-item">Automation</div>
+        <div class="nav-item">Cyber Sec</div>
+        <div class="nav-item">AI Agents</div>
+        <div class="nav-item">Data & SQL</div>
+    </nav>
+</header>
+
+<!-- PROJECTS -->
+<section class="projects-section">
+    <div class="projects-header">
+        <div class="projects-header-left">
+            <span class="projects-eyebrow">// selected work</span>
+            <h2 class="projects-title">פרויקטים נבחרים</h2>
+        </div>
+        <span class="projects-count">03 / projects</span>
+    </div>
+
+    <div class="projects-grid">
+
+        <!-- 01 -->
+        <div class="project-card">
+            <div class="card-topbar">
+                <span class="card-num">PROJECT_01</span>
+                <span class="card-status"><span class="status-dot"></span>LIVE</span>
+            </div>
+            <div class="card-body">
+                <div class="card-category">Networking · Automation</div>
+                <div class="card-title">Network Monitoring Agent</div>
+                <p class="card-desc">אגנט אוטומטי שמנטר סביבת רשת בזמן אמת, מזהה חריגות ושולח התראות מיידיות. בנוי על Python עם אינטגרציה לממשק API חיצוני.</p>
+                <div class="card-tags">
+                    <span class="tag green">Python</span>
+                    <span class="tag">TCP/IP</span>
+                    <span class="tag red">AI Agent</span>
+                    <span class="tag blue">REST API</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="card-links"></div>
+                <span class="card-arrow">↗</span>
+            </div>
+        </div>
+
+        <!-- 02 -->
+        <div class="project-card">
+            <div class="card-topbar">
+                <span class="card-num">PROJECT_02</span>
+                <span class="card-status wip"><span class="status-dot"></span>WIP</span>
+            </div>
+            <div class="card-body">
+                <div class="card-category">Data · Web</div>
+                <div class="card-title">SQL Management Dashboard</div>
+                <p class="card-desc">ממשק ווב לניהול ושאילתת בסיס נתונים בזמן אמת — ויזואליזציה של נתונים, ניהול הרשאות משתמשים וייצוא דוחות.</p>
+                <div class="card-tags">
+                    <span class="tag">SQL</span>
+                    <span class="tag blue">HTML/CSS</span>
+                    <span class="tag blue">JavaScript</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="card-links">
+                    
+                </div>
+                <span class="card-arrow">↗</span>
+            </div>
+        </div>
+
+        <!-- 03 -->
+        <div class="project-card">
+            <div class="card-topbar">
+                <span class="card-num">PROJECT_03</span>
+                <span class="card-status soon"><span class="status-dot"></span>SOON</span>
+            </div>
+            <div class="card-body">
+                <div class="card-category">הטכנולוגיה שלך</div>
+                <div class="card-title">הפרויקט הבא שלך</div>
+                <p class="card-desc">תאר כאן את הפרויקט — מה הוא עושה, אילו טכנולוגיות השתמשת ומה היה האתגר המרכזי.</p>
+                <div class="card-tags">
+                    <span class="tag">Tag 1</span>
+                    <span class="tag blue">Tag 2</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="card-links">
+                    
+                </div>
+                <span class="card-arrow">↗</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    const dot  = document.getElementById('cursor-dot');
+    const aura = document.getElementById('cursor-aura');
+    const glow = document.getElementById('mouse-glow');
+
+    document.addEventListener('mousemove', e => {
+        glow.style.setProperty('--x', `${e.clientX}px`);
+        glow.style.setProperty('--y', `${e.clientY}px`);
+        dot.style.left = `${e.clientX}px`;
+        dot.style.top  = `${e.clientY}px`;
+        requestAnimationFrame(() => {
+            aura.style.left = `${e.clientX}px`;
+            aura.style.top  = `${e.clientY}px`;
+        });
+    });
+    document.addEventListener('mousedown', () => {
+        aura.style.width = '28px'; aura.style.height = '28px';
+        aura.style.borderColor = 'var(--accent-cyan)';
+    });
+    document.addEventListener('mouseup', () => {
+        aura.style.width = '45px'; aura.style.height = '45px';
+        aura.style.borderColor = 'var(--accent-blue)';
+    });
+</script>
+<footer style="text-align:center;padding:28px 20px;border-top:1px solid rgba(255,255,255,.06);font-family:'Space Mono',monospace;font-size:.65rem;color:#334155;position:relative;z-index:1;">© 2026 All Rights Reserved · Developed by Nechama Shpigler</footer>
+</body>
+</html>
